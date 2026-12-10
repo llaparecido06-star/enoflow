@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&display=swap");
+
+.lp {
+  --cellar: #240810;
+  --wine: #650a1b;
+  --gold: #d0a052;
+  --paper: #f7f5f2;
+  --ink: #221217;
+  --pad: clamp(1.25rem, 6vw, 6rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.lp h1, .lp h2, .lp h3, .lp dt { font-family: "Bodoni Moda", Georgia, serif; font-weight: 600; }
+.lp h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; margin-bottom: 1rem; }
+.lp section[id] { scroll-margin-top: 4.5rem; }
+.lp :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.lp-nav {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem var(--pad);
+  background: rgb(36 8 16 / 0.92); color: var(--paper);
+  backdrop-filter: blur(10px);
+}
+.lp-logo { display: block; width: 8.5rem; height: 2.75rem; overflow: hidden; background: #fff; border-radius: 6px; }
+.lp-logo img { width: 100%; height: 100%; object-fit: cover; }
+.lp-nav-links { display: none; gap: 2rem; font-size: 0.9rem; }
+.lp-nav-links a:hover { color: var(--gold); }
+
+.lp-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding: 0.65rem 1.4rem; border-radius: 4px;
+  font-size: 0.9rem; font-weight: 600;
+}
+.lp-button-gold { background: var(--gold); color: var(--cellar); }
+.lp-button-gold:hover { background: #e0b568; }
+.lp-button-line { border: 1px solid rgb(247 245 242 / 0.4); }
+.lp-button-line:hover { border-color: var(--gold); color: var(--gold); }
+
+/* A adega: texto à esquerda rolando, garrafa fixa à direita (no celular, fixa no alto). */
+.lp-cellar {
+  position: relative; color: var(--paper);
+  background: radial-gradient(ellipse at 75% 20%, #5a1524 0%, var(--cellar) 55%);
+  background-color: var(--cellar);
+}
+.lp-stage {
+  position: sticky; top: 0; z-index: 10; height: 46vh; padding-top: 3.75rem;
+  background: radial-gradient(ellipse at 50% 60%, #5a1524 0%, var(--cellar) 70%);
+}
+.lp-stage-pin { height: 100%; }
+.lp-hero { padding: 1.5rem var(--pad) 4rem; }
+.lp-hero h1 { font-size: clamp(2.6rem, 6vw, 5.25rem); line-height: 1.02; letter-spacing: -0.01em; }
+.lp-hero p { margin: 1.5rem 0 2rem; max-width: 34rem; font-size: 1.1rem; line-height: 1.7; color: rgb(247 245 242 / 0.82); }
+.lp-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.lp-step { display: flex; align-items: center; min-height: 44vh; padding: 2rem var(--pad); }
+.lp-step-number {
+  display: block; margin-bottom: 0.5rem; color: var(--gold);
+  font-family: "Bodoni Moda", Georgia, serif; font-size: 3rem; line-height: 1;
+}
+.lp-step h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 0.75rem; }
+.lp-step p { max-width: 28rem; line-height: 1.7; color: rgb(247 245 242 / 0.8); }
+
+.lp-ledger { display: grid; gap: 2.5rem; padding: 6rem var(--pad); }
+.lp-ledger p { max-width: 24rem; line-height: 1.7; color: #5e4a50; }
+.lp-ledger dl > div { display: grid; gap: 0.25rem 2rem; padding: 1.4rem 0; border-top: 1px solid #ddd2d4; }
+.lp-ledger dt { font-size: 1.5rem; color: var(--wine); }
+.lp-ledger dd { line-height: 1.6; }
+
+.lp-custom { padding: 6rem var(--pad); background: #ece6e1; }
+.lp-custom > p { line-height: 1.7; color: #5e4a50; }
+.lp-custom ul { display: grid; gap: 2rem; margin: 3rem 0; }
+.lp-custom li { border-left: 0; border-top: 3px solid var(--wine); padding-top: 1rem; }
+.lp-custom h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.lp-custom li p { line-height: 1.6; }
+.lp-custom-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; font-size: 0.9rem; color: #5e4a50; }
+
+.lp-contact { display: grid; gap: 3rem; padding: 6rem var(--pad); background: var(--wine); color: var(--paper); }
+.lp-contact > div > p { margin-bottom: 2rem; max-width: 28rem; line-height: 1.7; color: rgb(247 245 242 / 0.85); }
+.lp-form { color: var(--ink); }
+
+.lp-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+  padding: 2.5rem var(--pad); background: var(--cellar); color: rgb(247 245 242 / 0.75); font-size: 0.85rem;
+}
+.lp-footer ul { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+.lp-footer li { display: flex; align-items: center; gap: 0.5rem; }
+.lp-footer a { text-decoration: underline; }
+
+@media (min-width: 768px) {
+  .lp-nav-links { display: flex; }
+  .lp-stage {
+    position: absolute; inset: 0 0 0 50%; z-index: 0; height: auto; padding: 0; background: none;
+  }
+  .lp-stage-pin { position: sticky; top: 0; height: 100vh; padding: 4.5rem 0 1rem; }
+  .lp-hero, .lp-cellar section { position: relative; width: 50%; }
+  .lp-hero { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding-top: 5rem; }
+  .lp-step { min-height: 80vh; }
+  .lp-ledger { grid-template-columns: 1fr 1.6fr; }
+  .lp-ledger dl > div { grid-template-columns: 14rem 1fr; align-items: baseline; }
+  .lp-custom ul { grid-template-columns: repeat(3, 1fr); }
+  .lp-contact { grid-template-columns: 1fr 1.2fr; align-items: start; }
+}
