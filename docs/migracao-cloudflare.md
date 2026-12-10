@@ -10,12 +10,11 @@
 - Dados trocados em definitivo: não restaurar o backup do Lovable (`enoflow_lovable_2026-12-10.backup`) por cima do banco novo.
 
 ## Como mudar o app
-- Site: `npm run build` e `npx wrangler deploy` (ainda manual, até ligar o GitHub ao Worker).
+- Site: commit na `main`; o Cloudflare publica sozinho (Workers Builds: `npm run build`, `npx wrangler deploy`).
 - Funções: `npx supabase functions deploy <nome> --project-ref qdtspduihayzwkvozjgb --use-api`. `config.toml` define quais funções não verificam JWT.
 - Banco: migrations em `supabase/migrations/`. O histórico de migrations do Lovable não foi levado; aplicar mudanças novas pelo painel ou pelo MCP do Supabase, não com `supabase db push`.
 - Windows: manter o clone em caminho curto (`C:\dev\enoflow`) e `core.longpaths=true`, porque os nomes das migrations são longos.
 
 ## Pendente
 - Testar no site: login de admin, check-in, emissão de voucher e geração de imagem de vinho.
-- Ligar a publicação automática do GitHub no Worker.
 - Não apagar nada no Lovable até o fim do plano pago.
