@@ -84,7 +84,7 @@ Deno.serve(async (req) => {
 
     // ─── AI recommendations
     if (action === "recommend") {
-      const apiKey = Deno.env.get("LOVABLE_API_KEY");
+      const apiKey = Deno.env.get("OPENAI_API_KEY");
       if (!apiKey) return json({ success: true, recommendations: [] });
 
       const [userR, ratingsR, favoritesR, winesR, vouchersR] = await Promise.all([
@@ -121,11 +121,11 @@ Escolha os 3 vinhos mais alinhados ao paladar dele. Para cada um, escreva uma ju
 Responda APENAS com JSON: {"recommendations":[{"wine_id":"...","reason":"..."}]}`;
 
       try {
-        const aiRes = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+        const aiRes = await fetch("https://api.openai.com/v1/chat/completions", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
           body: JSON.stringify({
-            model: "google/gemini-2.5-flash",
+            model: "gpt-6-luna",
             messages: [{ role: "user", content: prompt }],
             response_format: { type: "json_object" },
           }),
@@ -152,7 +152,7 @@ Responda APENAS com JSON: {"recommendations":[{"wine_id":"...","reason":"..."}]}
     if (action === "pair_wine") {
       const { wine_id } = body;
       if (!wine_id) return json({ error: "wine_id required" }, 400);
-      const apiKey = Deno.env.get("LOVABLE_API_KEY");
+      const apiKey = Deno.env.get("OPENAI_API_KEY");
       if (!apiKey) return json({ success: true, pairings: [] });
 
       const { data: wine } = await supabase
@@ -170,11 +170,11 @@ ${wine.description ? `Notas: ${wine.description}` : ""}
 Responda APENAS com JSON: {"pairings":[{"dish":"nome do prato","reason":"por que harmoniza (máx 18 palavras)"}]}`;
 
       try {
-        const aiRes = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+        const aiRes = await fetch("https://api.openai.com/v1/chat/completions", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
           body: JSON.stringify({
-            model: "google/gemini-2.5-flash",
+            model: "gpt-6-luna",
             messages: [{ role: "user", content: prompt }],
             response_format: { type: "json_object" },
           }),

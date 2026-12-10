@@ -14,22 +14,18 @@ Deno.serve(async (req) => {
     }
 
     const { wine_id, wine_name, wine_type } = await req.json();
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY not configured");
+    const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY");
+    if (!OPENAI_API_KEY) throw new Error("OPENAI_API_KEY not configured");
 
     const prompt = `A premium, elegant wine bottle photograph on a dark luxurious background. The wine is a ${wine_type} wine called "${wine_name}". Professional product photography with dramatic lighting, deep shadows, warm golden rim light. The bottle should look sophisticated and high-end. Dark moody atmosphere with subtle reflections. No text overlay.`;
 
-    const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const aiResponse = await fetch("https://api.openai.com/v1/images/generations", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${OPENAI_API_KEY}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash-image",
-        messages: [{ role: "user", content: prompt }],
-        modalities: ["image", "text"],
-      }),
+      body: JSON.stringify({ model: "gpt-image-2", prompt, size: "1024x1024" }),
     });
 
     if (!aiResponse.ok) {
@@ -42,7 +38,7 @@ Deno.serve(async (req) => {
     }
 
     const aiData = await aiResponse.json();
-    const imageBase64 = aiData.choices?.[0]?.message?.images?.[0]?.image_url?.url;
+    const imageBase64 = aiData.data?.[0]?.b64_json;
 
     if (!imageBase64) {
       return new Response(JSON.stringify({ error: "No image generated" }), {
