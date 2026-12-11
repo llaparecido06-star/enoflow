@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Lock, Mail, Loader2, ArrowLeft } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { setSessionToken } from "@/lib/auth-api";
-import enoflowLogo from "@/assets/enoflow-logo-v2.png";
+import Logo from "@/components/Logo";
 
 const ADMIN_STORAGE_KEY = "smartsommelier_admin";
 const MASTER_STORAGE_KEY = "smartsommelier_master";
@@ -50,7 +50,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <img src={enoflowLogo} alt="EnoFlow" className="w-56 h-56 mx-auto mb-3 object-contain" />
+          <Logo className="mb-3 text-4xl text-primary" />
           <p className="text-sm text-muted-foreground">
             {showForgot ? "Recuperar acesso" : "Acesse seu painel"}
           </p>

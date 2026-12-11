@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&display=swap");
 
 .lp {
   --cellar: #240810;
@@ -22,8 +21,7 @@
   background: rgb(36 8 16 / 0.92); color: var(--paper);
   backdrop-filter: blur(10px);
 }
-.lp-logo { display: block; width: 8.5rem; height: 2.75rem; overflow: hidden; background: #fff; border-radius: 6px; }
-.lp-logo img { width: 100%; height: 100%; object-fit: cover; }
+.lp-logo { font-size: 1.5rem; }
 .lp-nav-links { display: none; gap: 2rem; font-size: 0.9rem; }
 .lp-nav-links a:hover { color: var(--gold); }
 
@@ -61,11 +59,26 @@
 .lp-step h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 0.75rem; }
 .lp-step p { max-width: 28rem; line-height: 1.7; color: rgb(247 245 242 / 0.8); }
 
-.lp-ledger { display: grid; gap: 2.5rem; padding: 6rem var(--pad); }
-.lp-ledger p { max-width: 24rem; line-height: 1.7; color: #5e4a50; }
-.lp-ledger dl > div { display: grid; gap: 0.25rem 2rem; padding: 1.4rem 0; border-top: 1px solid #ddd2d4; }
-.lp-ledger dt { font-size: 1.5rem; color: var(--wine); }
-.lp-ledger dd { line-height: 1.6; }
+.lp-lead { max-width: 34rem; line-height: 1.7; color: #5e4a50; }
+
+.lp-crm { padding: 6rem var(--pad) 3rem; }
+.lp-board { display: grid; gap: 0.75rem; margin-top: 3rem; }
+.lp-column { padding: 0.75rem; border-radius: 6px; background: #ece6e1; display: grid; gap: 0.5rem; align-content: start; }
+.lp-column button { min-height: 44px; text-align: left; font-weight: 600; font-size: 0.95rem; border-bottom: 3px solid #cfc3c5; }
+.lp-column button[aria-pressed="true"] { color: var(--wine); border-color: var(--wine); }
+.lp-lead-card { padding: 0.7rem 0.8rem; border-radius: 4px; background: #fff; font-size: 0.9rem; }
+.lp-lead-active { background: var(--wine); color: var(--paper); font-weight: 600; box-shadow: 0 10px 24px -8px rgb(101 10 27 / 0.6); }
+.lp-event { margin-top: 1.25rem; min-height: 3.4rem; font-family: "Bodoni Moda", Georgia, serif; font-size: 1.35rem; line-height: 1.35; color: var(--wine); }
+.lp-crm-features { display: grid; gap: 2rem 3rem; margin-top: 3.5rem; }
+.lp-crm-features dt { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.lp-crm-features dd { line-height: 1.65; color: #5e4a50; }
+
+.lp-ledger { padding: 4rem var(--pad) 6rem; }
+.lp-groups { display: grid; gap: 3rem; margin-top: 2.5rem; }
+.lp-groups h3 { font-size: 1.6rem; color: var(--wine); padding-bottom: 0.75rem; border-bottom: 3px solid var(--wine); }
+.lp-groups dl > div { padding: 1rem 0; border-bottom: 1px solid #ddd2d4; }
+.lp .lp-groups dt { font-family: Inter, sans-serif; font-weight: 600; font-size: 1rem; }
+.lp-groups dd { line-height: 1.6; font-size: 0.92rem; color: #5e4a50; }
 
 .lp-custom { padding: 6rem var(--pad); background: #ece6e1; }
 .lp-custom > p { line-height: 1.7; color: #5e4a50; }
@@ -96,8 +109,9 @@
   .lp-hero, .lp-cellar section { position: relative; width: 50%; }
   .lp-hero { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding-top: 5rem; }
   .lp-step { min-height: 80vh; }
-  .lp-ledger { grid-template-columns: 1fr 1.6fr; }
-  .lp-ledger dl > div { grid-template-columns: 14rem 1fr; align-items: baseline; }
+  .lp-board { grid-template-columns: repeat(4, 1fr); min-height: 17rem; }
+  .lp-crm-features { grid-template-columns: repeat(3, 1fr); }
+  .lp-groups { grid-template-columns: repeat(3, 1fr); }
   .lp-custom ul { grid-template-columns: repeat(3, 1fr); }
   .lp-contact { grid-template-columns: 1fr 1.2fr; align-items: start; }
 }

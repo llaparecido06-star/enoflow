@@ -2,8 +2,9 @@ import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
-import enoflowLogo from "@/assets/enoflow-logo-v2.png";
+import Logo from "@/components/Logo";
 import ContactForm from "@/components/landing/ContactForm";
+import CrmShowcase from "@/components/landing/CrmShowcase";
 import "./landing.css";
 
 const Bottle3D = lazy(() => import("@/components/landing/Bottle3D"));
@@ -33,13 +34,37 @@ const visit = [
   },
 ];
 
-const winery = [
-  ["Contatos", "Cada visitante com histórico, etapa de venda e responsável."],
-  ["Vinhos", "Quais rótulos recebem as melhores notas, e de quem."],
-  ["Pontos de captura", "Qual QR code traz mais gente: mesa, loja ou degustação."],
-  ["Estoque e vouchers", "O que foi pedido, separado e retirado."],
-  ["Reservas e eventos", "Agenda de visitas e confirmações em um só lugar."],
-  ["Fidelidade", "Pontos e recompensas para quem volta."],
+const platform = [
+  {
+    title: "Para quem visita",
+    items: [
+      ["Sem aplicativo", "Abre pelo QR code, em português, inglês ou espanhol."],
+      ["Degustação guiada", "Notas por vinho e um quiz que define o perfil de paladar."],
+      ["Sommelier com IA", "Sugere vinhos e harmonizações com o cardápio."],
+      ["Loja no celular", "Carrinho, voucher e retirada no balcão."],
+      ["Fidelidade e indicação", "Pontos, níveis, recompensas e convite para amigos."],
+    ],
+  },
+  {
+    title: "No dia a dia",
+    items: [
+      ["Check-in", "Cadastra o visitante e emite o voucher em poucos toques."],
+      ["Separação de pedidos", "A loja é avisada do que precisa separar."],
+      ["Reservas e eventos", "Horários, vagas e confirmação de presença."],
+      ["Catálogo", "Vinhos, pacotes de degustação e cardápio, com ficha em PDF."],
+      ["Estoque", "Saldo e movimentações por rótulo."],
+    ],
+  },
+  {
+    title: "Para quem decide",
+    items: [
+      ["Dashboard", "Visitantes, conversão, vendas e perfil do público."],
+      ["Retorno por QR code", "Qual ponto traz mais gente: mesa, loja ou degustação."],
+      ["Avaliações e NPS", "Leia, responda e acompanhe a nota da experiência."],
+      ["Equipe", "Acesso por função, desempenho de cada atendente e auditoria."],
+      ["Financeiro e relatórios", "Transações, resumo do mês e relatório em PDF."],
+    ],
+  },
 ];
 
 const custom = [
@@ -60,11 +85,12 @@ export default function LandingPage() {
     <div className="lp">
       <nav className="lp-nav">
         <Link to="/" className="lp-logo">
-          <img src={enoflowLogo} alt="EnoFlow" />
+          <Logo />
         </Link>
         <div className="lp-nav-links">
           <a href="#visita">A visita</a>
-          <a href="#vinicola">Para a vinícola</a>
+          <a href="#crm">CRM</a>
+          <a href="#vinicola">Recursos</a>
           <a href="#sob-medida">Sob medida</a>
           <a href="#contact">Contato</a>
         </div>
@@ -114,19 +140,25 @@ export default function LandingPage() {
           </section>
         </div>
 
+        <CrmShowcase />
+
         <section id="vinicola" className="lp-ledger">
-          <div>
-            <h2>O que a sua equipe enxerga</h2>
-            <p>Um painel para dono, gerente e atendentes, cada um com o seu acesso.</p>
-          </div>
-          <dl>
-            {winery.map(([term, desc]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{desc}</dd>
+          <h2>Tudo em um só sistema</h2>
+          <div className="lp-groups">
+            {platform.map((group) => (
+              <div key={group.title}>
+                <h3>{group.title}</h3>
+                <dl>
+                  {group.items.map(([term, desc]) => (
+                    <div key={term}>
+                      <dt>{term}</dt>
+                      <dd>{desc}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             ))}
-          </dl>
+          </div>
         </section>
 
         <section id="sob-medida" className="lp-custom">
